@@ -1,9 +1,10 @@
+import { effect } from "@preact/signals";
 import MetadataManager from "../src/MetadataManager";
 
 interface ExampleMetadata {
-	category: string;
-	type: string;
-	page: number;
+	category?: string[];
+	type?: string;
+	page?: number;
 }
 
 describe("MetadataManager", () => {
@@ -12,10 +13,10 @@ describe("MetadataManager", () => {
 
 		mdManager.setParameter("type", "article");
 		mdManager.setParameter("page", 3);
-		mdManager.setParameter("category", "programming", "typescript");
+		mdManager.setParameter("category", ["programming", "typescript"]);
 
-		const type = mdManager.getParameter("type")?.value.pop();
-		const page = mdManager.getParameter("page")?.value.pop();
+		const type = mdManager.getParameter("type")?.value;
+		const page = mdManager.getParameter("page")?.value;
 		const category = mdManager.getParameter("category")?.value;
 		//@ts-expect-error
 		const nothing = mdManager.getParameter("nothing");
@@ -24,5 +25,45 @@ describe("MetadataManager", () => {
 		expect(page).toEqual(3);
 		expect(category).toEqual(["programming", "typescript"]);
 		expect(nothing).toBeUndefined();
+	});
+
+	it("update triggers signal effect", async () => {
+		const mdManager = new MetadataManager<ExampleMetadata>();
+
+		mdManager.setParameter("type", "article");
+
+		expect(mdManager.getParameter("type")?.value).toEqual("article");
+
+		const updated = new Promise((resolve) => {
+			let value: string | undefined;
+			effect(() => {
+				value = mdManager.getParameter("type")?.value;
+				if (value === "homepage") resolve(value);
+			});
+		});
+
+		mdManager.setParameter("type", "homepage");
+		await expect(updated).resolves.toEqual("homepage");
+	});
+
+	it("removing a parameter triggers signal effect", async () => {
+		const mdManager = new MetadataManager<ExampleMetadata>();
+
+		mdManager.setParameter("type", "article");
+
+		expect(mdManager.getParameter("type")?.value).toEqual("article");
+
+		const updated = new Promise((resolve) => {
+			let value: string | undefined;
+			effect(() => {
+				value = mdManager.getParameter("type")?.value;
+				if (value === undefined) resolve(value);
+			});
+		});
+
+		updated.then((results) => console.log("updated", results));
+
+		mdManager.removeParameter("type");
+		await expect(updated).resolves.toBeUndefined();
 	});
 });
