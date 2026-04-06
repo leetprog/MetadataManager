@@ -1,4 +1,4 @@
-import * as signals from "@preact/signals";
+import * as signals from '@preact/signals';
 
 class MetadataManager<T> {
 	signalStore: { [K in keyof T]?: signals.Signal<T[K]> } = {};

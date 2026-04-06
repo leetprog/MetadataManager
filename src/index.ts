@@ -1,3 +1,3 @@
-import MetadataManager from "./MetadataManager";
+import MetadataManager from './MetadataManager';
 
 export default MetadataManager;
