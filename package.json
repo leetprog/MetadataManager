@@ -1,21 +1,22 @@
 {
-  "name": "metadatamanager",
-  "version": "1.0.0",
-  "description": "Manages global metadata for applications",
-  "main": "dist/index.js",
-  "type": "module",
-  "scripts": {
-    "test": "jest"
-  },
-  "author": "Donny Swany",
-  "license": "ISC",
-  "dependencies": {
-    "@preact/signals": "^2.9.0"
-  },
-  "devDependencies": {
-    "@types/jest": "^30.0.0",
-    "jest": "^30.3.0",
-    "ts-jest": "^29.4.6",
-    "typescript": "^5.9.3"
-  }
+	"name": "metadatamanager",
+	"version": "1.0.0",
+	"description": "Manages global metadata for applications",
+	"main": "dist/index.js",
+	"type": "module",
+	"scripts": {
+		"test": "jest"
+	},
+	"author": "Donny Swany",
+	"license": "ISC",
+	"dependencies": {
+		"@preact/signals": "^2.9.0"
+	},
+	"devDependencies": {
+		"@types/jest": "^30.0.0",
+		"jest": "^30.3.0",
+		"prettier": "3.8.1",
+		"ts-jest": "^29.4.6",
+		"typescript": "^5.9.3"
+	}
 }
